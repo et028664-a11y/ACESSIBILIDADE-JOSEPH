@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Portfólio José Davi</title>
+  <link rel="stylesheet" href="style.css">
+
+<!-- Accessibility Widget (início) -->
+<style id="acc-widget-style">
+  #accessibility-widget{position:fixed;bottom:20px;right:20px;z-index:9999;}
+  #accessibility-toggle{background:#2563eb;color:#fff;border:none;border-radius:50%;
+    width:50px;height:50px;cursor:pointer;display:flex;align-items:center;
+    justify-content:center;font-size:18px;box-shadow:0 2px 6px rgba(0,0,0,.2);}
+  #accessibility-panel{display:none;flex-direction:column;gap:6px;margin-top:8px;}
+  #accessibility-widget:hover #accessibility-panel,
+  #accessibility-widget:focus-within #accessibility-panel{display:flex;}
+  #accessibility-panel button{background:#fff;border:1px solid #ccc;border-radius:6px;
+    padding:4px 10px;cursor:pointer;font-size:16px;}
+</style>
+<!-- Accessibility Widget (fim) -->
+
+<style id="acc-widget-overrides">
+  #accessibility-widget {
+    top: 50% !important;
+    right: 0 !important;
+    bottom: auto !important;
+    transform: translateY(-50%) !important;
+  }
+  #accessibility-widget .acc-fab {
+    width: auto !important;
+    height: 48px !important;
+    padding: 12px 16px !important;
+    font-size: 1rem !important;
+    font-weight: 700 !important;
+    border-radius: 12px 0 0 12px !important;
+    background: #cc0000 !important; /* vermelho forte */
+    color: #fff !important;
+    border: 3px solid #ff6666 !important; /* vermelho claro */
+  }
+  #accessibility-widget .acc-fab:hover {
+    background: #ff6666 !important;
+    color: #660000 !important;
+  }
+  #accessibility-widget .acc-panel {
+    right: 100% !important;
+    left: auto !important;
+    bottom: auto !important;
+    top: 50% !important;
+    transform: translateY(-50%) !important;
+    margin-right: 10px !important;
+  }
+</style>
+
+
+
+</head>
+<body>
+
+  <header>
+    <h1>José Davi</h1>
+    <p>Transformando ideias em código, um projeto de cada vez.</p>
+  </header>
+
+  <section class="perfil">
+    <img src="avatar.jpg" alt="Avatar de José Davi">
+    <div>
+      <h2>Sobre mim</h2>
+      <p>Olá! Meu nome é José Davi, sou apaixonado por programação e adoro criar projetos criativos usando p5.js. Sempre busco aprender coisas novas e transformar ideias em experiências digitais divertidas.</p>
+    </div>
+  </section>
+
+  <section class="projetos">
+    <h2>Meus Projetos</h2>
+
+    <div class="card">
+      <h3><img src="CARROS_4.png" alt="Corrida de Carro 4" style="width: 100%; max-width: 400px;"><br>Corrida de Carro 4</h3>
+      <p>Um jogo emocionante de corrida com muita velocidade e adrenalina.</p>
+      <a href="https://editor.p5js.org/jose898/full/A1sQAXhAf" target="_blank">Ver Projeto</a>
+    </div>
+
+    <div class="card">
+      <h3><img src="corrida_de_2.png" alt="Corrida de 2" style="width: 100%; max-width: 400px;"><br>Corrida de 2</h3>
+      <p>Corrida divertida para dois jogadores, quem será o mais rápido?</p>
+      <a href="https://editor.p5js.org/jose898/full/e5fO6BFsn" target="_blank">Ver Projeto</a>
+    </div>
+
+    <div class="card">
+      <h3><img src="quente_e_frio_pesca.png" alt="Quente e Frio Pesca" style="width: 100%; max-width: 400px;"><br>Quente e Frio Pesca</h3>
+      <p>Descubra onde está o peixe nesse divertido jogo de quente e frio.</p>
+      <a href="https://editor.p5js.org/jose898/full/w2EwOn_fTf" target="_blank">Ver Projeto</a>
+    </div>
+
+    <div class="card">
+      <h3><img src="olhos.png" alt="Olhos" style="width: 100%; max-width: 400px;"><br>Olhos</h3>
+      <p>Um experimento visual interativo com olhos que seguem o cursor.</p>
+      <a href="https://editor.p5js.org/jose898/full/KGaPdEGRL" target="_blank">Ver Projeto</a>
+    </div>
+
+  </section>
+
+  <footer>
+    <p>Obrigado por visitar meu portfólio!</p>
+  </footer>
+
+
+<!-- Accessibility Widget (início) -->
+<div id="accessibility-widget">
+  <button id="accessibility-toggle" aria-label="Abrir opções de acessibilidade">Acessibilidade</button>
+  <div id="accessibility-panel">
+    <button id="acc-decrease" aria-label="Diminuir tamanho do texto">A-</button>
+    <button id="acc-increase" aria-label="Aumentar tamanho do texto">A+</button>
+    <button id="acc-dark" aria-label="Ativar modo escuro">🌙</button>
+    <button id="acc-reader" aria-label="Ativar narrador">🔊</button>
+  </div>
+</div>
+<!-- Accessibility Widget (fim) -->
+
+
+<script>
+(function(){
+  const sel = 'p, span, a, li, div, section, article, h1, h2, h3, h4, h5, h6';
+  let scale = parseFloat(localStorage.getItem('fontScale')||'1');
+  function applyScale(){
+    document.querySelectorAll(sel).forEach(el=>{
+      el.style.fontSize = `calc(${getComputedStyle(el).fontSize} * ${scale})`;
+    });
+  }
+  function normalize(){
+    document.querySelectorAll(sel).forEach(el=>{
+      el.style.fontSize = '';
+    });
+  }
+  function update(){
+    normalize(); applyScale();
+  }
+  document.getElementById('acc-increase').addEventListener('click',()=>{
+    scale = Math.min(scale+0.1,2);
+    localStorage.setItem('fontScale',scale);
+    update();
+  });
+  document.getElementById('acc-decrease').addEventListener('click',()=>{
+    scale = Math.max(scale-0.1,0.5);
+    localStorage.setItem('fontScale',scale);
+    update();
+  });
+  update();
+})();
+</script>
+
+
+<!-- Accessibility Widget - Toggle por clique -->
+<script>
+(function(){
+  var root = document.getElementById('accessibility-widget');
+  var fab = root ? root.querySelector('.acc-fab') : null;
+  if (root && fab){
+    fab.addEventListener('click', function(ev){
+      ev.preventDefault();
+      ev.stopPropagation();
+      root.classList.toggle('open');
+    }, {passive:false});
+  }
+})();
+</script>
+
+<!-- ...antes do </body>... -->
+<script>
+(function(){
+  // Font size controls
+  const sel = 'p, span, a, li, div, section, article, h1, h2, h3, h4, h5, h6';
+  let scale = parseFloat(localStorage.getItem('fontScale')||'1');
+  function applyScale(){
+    document.querySelectorAll(sel).forEach(el=>{
+      el.style.fontSize = `calc(${getComputedStyle(el).fontSize} * ${scale})`;
+    });
+  }
+  function normalize(){
+    document.querySelectorAll(sel).forEach(el=>{
+      el.style.fontSize = '';
+    });
+  }
+  function update(){
+    normalize(); applyScale();
+  }
+  document.getElementById('acc-increase').addEventListener('click',()=>{
+    scale = Math.min(scale+0.1,2);
+    localStorage.setItem('fontScale',scale);
+    update();
+  });
+  document.getElementById('acc-decrease').addEventListener('click',()=>{
+    scale = Math.max(scale-0.1,0.5);
+    localStorage.setItem('fontScale',scale);
+    update();
+  });
+  update();
+
+  // Dark mode toggle
+  const darkBtn = document.getElementById('acc-dark');
+  darkBtn.addEventListener('click',()=>{
+    document.body.classList.toggle('dark-mode');
+    localStorage.setItem('darkMode', document.body.classList.contains('dark-mode'));
+  });
+  // Restore dark mode on load
+  if(localStorage.getItem('darkMode')==='true'){
+    document.body.classList.add('dark-mode');
+  }
+
+  // Narrator
+  const readerBtn = document.getElementById('acc-reader');
+  let synth = window.speechSynthesis;
+  function speakText(text){
+    if(synth.speaking) synth.cancel();
+    let utter = new SpeechSynthesisUtterance(text);
+    utter.lang = 'pt-BR';
+    synth.speak(utter);
+  }
+  readerBtn.addEventListener('click',()=>{
+    let sel = window.getSelection();
+    let txt = sel && sel.toString().trim();
+    if(txt){
+      speakText(txt);
+    }else{
+      // Lê o conteúdo principal do site
+      let main = document.querySelector('header').innerText + ' ' +
+                 document.querySelector('.perfil').innerText + ' ' +
+                 document.querySelector('.projetos').innerText + ' ' +
+                 document.querySelector('footer').innerText;
+      speakText(main);
+    }
+  });
+})();
+</script>
+<!-- ...existing code... -->
+
+</body>
+</html>
